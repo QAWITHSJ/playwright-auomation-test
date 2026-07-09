@@ -4,6 +4,7 @@ import {test, expect} from '../utils/pageFixtures';
 test.describe('Customer Tests', () => {
     test.beforeEach(async({loginPage})=>{
         loginPage;
+        //comment from payment
     })
 
     test('Verify New Customer Form Submission', async ({ customerPage }) => {
