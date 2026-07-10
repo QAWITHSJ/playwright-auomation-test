@@ -42,7 +42,8 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
 
-    environment: ${{ inputs.environment || github.event.inputs.environment }}
+    # Currently only one environment
+    environment: dev
 
     env:
       GURU99_BASE_URL: ${{ vars.BASEURL }}
@@ -62,8 +63,15 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      - name: Run Playwright Tests
-        run: npx playwright test --grep "${{ inputs.tag || github.event.inputs.tag }}"
+      # Push & PR -> Run regression suite
+      - name: Run Playwright Tests (Push/PR)
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: npx playwright test --grep "@regression"
+
+      # Manual & Reusable workflow -> Use selected/passed tag
+      - name: Run Playwright Tests (Manual/Nightly)
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call'
+        run: npx playwright test --grep "${{ inputs.tag }}"
 
       - name: Upload Playwright Report
         if: ${{ !cancelled() }}
