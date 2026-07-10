@@ -7,7 +7,7 @@ test.describe('Delete Customer Tests', () => {
          loginPage;
     })
 
-    test('Verify Delete Customer', async ({ customerPage, deleteCustomerPage, page }) => {
+    test('@customer @regression Verify Delete Customer', async ({ customerPage, deleteCustomerPage, page }) => {
         await customerPage.navigateToNewCustomerPage();
         await customerPage.fillCustomerForm('John Doe', '1990-01-02', '123 Main St', 'New York', 'NY', '100011', '1234567890',`johndoe${Date.now()}@gmail.com`, "john@123");
         await customerPage.clicksubmitBtn()
