@@ -5,7 +5,7 @@ test.describe('Dashboard Tests', () => {
 
 
     test.beforeEach(async ({ loginPage }) => {
-        loginPage
+        await loginPage
     })
 
 

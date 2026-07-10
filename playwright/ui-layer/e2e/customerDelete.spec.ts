@@ -4,7 +4,7 @@ import {test,expect} from '../utils/pageFixtures';
 test.describe('Delete Customer Tests', () => {
 
     test.beforeEach(async({loginPage})=>{
-         loginPage;
+         await loginPage;
     })
 
     test('@customer @regression Verify Delete Customer', async ({ customerPage, deleteCustomerPage, page }) => {
