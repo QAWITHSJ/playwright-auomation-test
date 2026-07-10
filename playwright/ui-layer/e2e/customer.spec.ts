@@ -3,7 +3,7 @@ import {test, expect} from '../utils/pageFixtures';
 
 test.describe('Customer Tests', () => {
     test.beforeEach(async({loginPage})=>{
-        loginPage;
+        await loginPage;
         //comment from payment
     })
 
